@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sindh Book Store — سنڌ ڪتاب گهر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark:  #0a3d1f;
+    --green-mid:   #145a32;
+    --green-light: #1e7e45;
+    --green-pale:  #d4edda;
+    --gold:        #c9962b;
+    --gold-light:  #f0c96b;
+    --gold-pale:   #fdf3dc;
+    --red-sindh:   #c0392b;
+    --cream:       #faf6ee;
+    --paper:       #f5f0e4;
+    --ink:         #1a1208;
+    --muted:       #6b5f40;
+    --border:      #c8b98a;
+    --card-bg:     #fffdf7;
+    --danger:      #8b1a1a;
+    --shadow:      rgba(10,61,31,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ══ AJRAK PATTERN BANNER ══ */
+  .ajrak-strip {
+    height: 8px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--red-sindh) 0px, var(--red-sindh) 18px,
+      var(--green-dark) 18px, var(--green-dark) 24px,
+      var(--gold) 24px, var(--gold) 30px,
+      var(--green-dark) 30px, var(--green-dark) 36px,
+      var(--red-sindh) 36px, var(--red-sindh) 54px,
+      #000 54px, #000 56px
+    );
+  }
+
+  /* ══ HEADER ══ */
+  header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, #1a6b35 100%);
+    color: var(--gold-light);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 20px var(--shadow);
+    border-bottom: 3px solid var(--gold);
+  }
+
+  /* decorative corner motif */
+  header::before {
+    content: '';
+    position: absolute;
+    right: 0; top: 0;
+    width: 200px; height: 76px;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent 0, transparent 6px,
+      rgba(201,150,43,0.08) 6px, rgba(201,150,43,0.08) 8px
+    );
+    pointer-events: none;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-icon {
+    width: 46px; height: 46px;
+    background: var(--gold);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .logo-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: -0.3px;
+    line-height: 1;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 1px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .stat-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    line-height: 1;
+  }
+
+  .stat-pill strong {
+    color: var(--gold-light);
+    font-size: 17px;
+    font-weight: 400;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  /* ══ HERO BAND ══ */
+  .hero-band {
+    background: var(--green-dark);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 38px;
+    overflow: hidden;
+  }
+
+  .hero-band span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .hero-band .dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ══ LAYOUT ══ */
+  .page-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 40px 90px;
+  }
+
+  /* ══ STATS CARDS ══ */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow);
+  }
+
+  .stat-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .stat-card-icon.green  { background: var(--green-pale); }
+  .stat-card-icon.gold   { background: var(--gold-pale); }
+  .stat-card-icon.red    { background: #fdecea; }
+  .stat-card-icon.blue   { background: #e8f4fd; }
+
+  .stat-card-body { flex: 1; }
+
+  .stat-card-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .stat-card-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ══ TITLE STRIP ══ */
+  .page-title-strip {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--border);
+    position: relative;
+  }
+
+  .page-title-strip::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 60px; height: 2px;
+    background: var(--gold);
+  }
+
+  .page-title-strip h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .page-title-strip h1 small {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .title-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ══ TOOLBAR ══ */
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  .search-wrap {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 11px 18px 11px 44px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    background: var(--card-bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-wrap input:focus {
+    border-color: var(--green-light);
+    box-shadow: 0 0 0 3px rgba(30,126,69,0.12);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    pointer-events: none;
+  }
+
+  .filter-select {
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    background: var(--card-bg);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--ink);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .filter-select:focus { border-color: var(--green-light); }
+
+  /* ══ BUTTONS ══ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 22px;
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--green-mid);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(10,61,31,0.35);
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--green-dark);
+    font-weight: 600;
+  }
+
+  .btn-gold:hover {
+    background: #b8861a;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(201,150,43,0.4);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-ghost:hover { border-color: var(--green-light); color: var(--green-mid); }
+
+  .btn-danger-sm {
+    background: transparent;
+    color: var(--danger);
+    border: 1.5px solid transparent;
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+
+  .btn-danger-sm:hover { background: #fdecea; border-color: #e2a0a0; }
+
+  .btn-edit-sm {
+    background: transparent;
+    color: var(--green-mid);
+    border: 1.5px solid transparent;
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+
+  .btn-edit-sm:hover { background: var(--green-pale); border-color: var(--green-light); }
+
+  .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+  /* ══ CATEGORY PILLS ══ */
+  .cat-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  .cat-pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--card-bg);
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--muted);
+  }
+
+  .cat-pill:hover, .cat-pill.active {
+    background: var(--green-mid);
+    border-color: var(--green-mid);
+    color: #fff;
+  }
+
+  .cat-pill .count {
+    background: rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 1px 6px;
+    margin-left: 4px;
+    font-size: 10px;
+  }
+
+  /* ══ TABLE ══ */
+  .table-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px var(--shadow);
+  }
+
+  /* Ajrak top border */
+  .table-card::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--green-mid) 0, var(--green-mid) 20px,
+      var(--gold) 20px, var(--gold) 26px,
+      var(--red-sindh) 26px, var(--red-sindh) 32px,
+      var(--gold) 32px, var(--gold) 38px
+    );
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  thead { background: #f0ede3; }
+
+  thead th {
+    padding: 14px 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
+
+  thead th:hover { color: var(--green-mid); }
+
+  tbody tr {
+    border-bottom: 1px solid #ede8da;
+    transition: background 0.15s;
+    animation: rowIn 0.32s ease both;
+  }
+
+  @keyframes rowIn {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #f3f0e8; }
+
+  tbody td { padding: 15px 18px; font-size: 14px; vertical-align: middle; }
+
+  .book-id {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    width: 50px;
+  }
+
+  .book-title-cell { display: flex; flex-direction: column; gap: 3px; }
+
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .book-category-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--green-mid);
+    background: var(--green-pale);
+    border-radius: 4px;
+    padding: 2px 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .book-author { color: var(--muted); font-size: 13px; }
+
+  .price-badge {
+    display: inline-block;
+    background: var(--gold-pale);
+    border: 1px solid #e8d49a;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: #7a5a10;
+    font-weight: 400;
+  }
+
+  .stock-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .stock-in  { background: var(--green-pale); color: var(--green-mid); }
+  .stock-low { background: #fff3cd; color: #856404; }
+  .stock-out { background: #fdecea; color: var(--danger); }
+
+  .actions-cell { display: flex; gap: 4px; align-items: center; }
+
+  /* ══ EMPTY STATE ══ */
+  .empty-state {
+    text-align: center;
+    padding: 70px 20px;
+    color: var(--muted);
+  }
+
+  .empty-icon { font-size: 60px; margin-bottom: 16px; opacity: 0.55; }
+
+  .empty-state h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .empty-state p { font-size: 14px; margin-bottom: 24px; }
+
+  /* ══ PAGINATION ══ */
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .page-info {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .page-btns { display: flex; gap: 6px; }
+
+  .page-btn {
+    width: 34px; height: 34px;
+    border-radius: 7px;
+    border: 1.5px solid var(--border);
+    background: var(--card-bg);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .page-btn:hover:not(:disabled) { border-color: var(--green-mid); color: var(--green-mid); }
+  .page-btn.active { background: var(--green-mid); color: #fff; border-color: var(--green-mid); }
+  .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  /* ══ MODAL ══ */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,30,16,0.65);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0;
+    width: 480px;
+    max-width: 95vw;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    transform: translateY(14px) scale(0.97);
+    transition: transform 0.22s;
+    overflow: hidden;
+  }
+
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+  .modal-header {
+    background: var(--green-dark);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  .modal-close {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.7);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.2); color: #fff; }
+
+  .modal-body { padding: 28px 28px 24px; }
+
+  /* ══ FORM ══ */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    background: var(--card-bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--green-light);
+    box-shadow: 0 0 0 3px rgba(30,126,69,0.12);
+  }
+
+  .form-group input.error { border-color: var(--danger); }
+
+  .form-group textarea { resize: vertical; min-height: 70px; font-size: 13px; }
+
+  .field-error { font-size: 12px; color: var(--danger); margin-top: 4px; display: none; }
+  .field-error.show { display: block; }
+
+  .form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ══ CONFIRM ══ */
+  .confirm-body { text-align: center; padding: 12px 0 6px; }
+  .confirm-body .danger-icon { font-size: 44px; margin-bottom: 14px; }
+  .confirm-body p { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .confirm-body strong { color: var(--ink); }
+
+  .btn-confirm-delete {
+    background: var(--danger) !important;
+    color: #fff !important;
+    border: none;
+  }
+
+  .btn-confirm-delete:hover { background: #6b1212 !important; }
+
+  /* ══ TOAST ══ */
+  .toast-container {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .toast {
+    background: var(--green-dark);
+    color: #fff;
+    padding: 13px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    animation: toastIn 0.3s ease;
+    border-left: 4px solid var(--gold);
+    min-width: 220px;
+  }
+
+  .toast.success { border-left-color: #5cb85c; }
+  .toast.error   { border-left-color: var(--red-sindh); }
+  .toast.info    { border-left-color: var(--gold); }
+
+  @keyframes toastIn  { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes toastOut { to   { opacity:0; transform:translateX(20px); } }
+
+  /* ══ VIEW TOGGLE ══ */
+  .view-toggle { display: flex; gap: 4px; }
+
+  .view-btn {
+    width: 34px; height: 34px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--card-bg);
+    cursor: pointer;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .view-btn.active { background: var(--green-mid); border-color: var(--green-mid); color: #fff; }
+  .view-btn:hover:not(.active) { border-color: var(--green-mid); }
+
+  /* ══ CARD GRID VIEW ══ */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .book-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px var(--shadow);
+    transition: transform 0.18s, box-shadow 0.18s;
+    animation: rowIn 0.3s ease both;
+  }
+
+  .book-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px var(--shadow); }
+
+  .book-card-spine {
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--green-mid) 0,var(--green-mid) 14px,
+      var(--gold) 14px,var(--gold) 18px,
+      var(--red-sindh) 18px,var(--red-sindh) 22px,
+      var(--gold) 22px,var(--gold) 26px
+    );
+  }
+
+  .book-card-body { padding: 16px; }
+
+  .book-card-cat {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--green-mid);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .book-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .book-card-author { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+
+  .book-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .book-card-actions { display: flex; gap: 4px; }
+
+  /* ══ FOOTER ══ */
+  footer {
+    background: var(--green-dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-top: 3px solid var(--gold);
+  }
+
+  footer strong { color: var(--gold-light); }
+
+  /* ══ RESPONSIVE ══ */
+  @media (max-width: 700px) {
+    header { padding: 0 16px; height: 64px; }
+    .page-wrapper { padding: 20px 16px 60px; }
+    .header-stats { display: none; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-band { display: none; }
+    .cat-bar { display: none; }
+    thead th:nth-child(5),
+    tbody td:nth-child(5) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ajrak-strip"></div>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">📚</div>
+    <div class="logo-text">
+      <div class="logo-main">Sindh Book Store</div>
+      <div class="logo-sub">سنڌ ڪتاب گهر · EST. 2024</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="header-stats">
+      <div class="stat-pill">
+        <strong id="hd-total">0</strong>
+        Books
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-pill">
+        <strong id="hd-cats">0</strong>
+        Categories
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-pill">
+        <strong id="hd-avg">—</strong>
+        Avg Price
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ HERO BAND ══ -->
+<div class="hero-band">
+  <span>Celebrating Sindhi Literature &amp; Culture</span>
+  <div class="dot"></div>
+  <span>Fiction · History · Poetry · Sciences · Religion · Children</span>
+  <div class="dot"></div>
+  <span>سنڌي · اردو · English</span>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="page-wrapper">
+
+  <!-- Stats cards -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-card-icon green">📖</div>
+      <div class="stat-card-body">
+        <div class="stat-card-val" id="sc-total">0</div>
+        <div class="stat-card-label">Total Books</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icon gold">💰</div>
+      <div class="stat-card-body">
+        <div class="stat-card-val" id="sc-avg">—</div>
+        <div class="stat-card-label">Avg Price</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icon red">🏷️</div>
+      <div class="stat-card-body">
+        <div class="stat-card-val" id="sc-cats">0</div>
+        <div class="stat-card-label">Categories</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-icon blue">✅</div>
+      <div class="stat-card-body">
+        <div class="stat-card-val" id="sc-instock">0</div>
+        <div class="stat-card-label">In Stock</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Title -->
+  <div class="page-title-strip">
+    <h1>
+      <small>Inventory Management</small>
+      Book Catalogue
+    </h1>
+    <div class="title-right">
+      <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+      <button class="btn btn-gold" onclick="openAddModal()">＋ Add Book</button>
+    </div>
+  </div>
+
+  <!-- Category filter pills -->
+  <div class="cat-bar" id="cat-bar">
+    <button class="cat-pill active" data-cat="all" onclick="setCat('all',this)">All <span class="count" id="cat-count-all">0</span></button>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search by title, author or category…" oninput="applyFilters()">
+    </div>
+    <select class="filter-select" id="sort-select" onchange="applyFilters()">
+      <option value="id-asc">ID ↑</option>
+      <option value="id-desc">ID ↓</option>
+      <option value="title-asc">Title A→Z</option>
+      <option value="title-desc">Title Z→A</option>
+      <option value="price-asc">Price ↑</option>
+      <option value="price-desc">Price ↓</option>
+      <option value="author-asc">Author A→Z</option>
+    </select>
+    <select class="filter-select" id="stock-filter" onchange="applyFilters()">
+      <option value="all">All Stock</option>
+      <option value="in">In Stock</option>
+      <option value="low">Low Stock</option>
+      <option value="out">Out of Stock</option>
+    </select>
+    <div class="view-toggle">
+      <button class="view-btn active" id="vbtn-table" onclick="setView('table')" title="Table view">☰</button>
+      <button class="view-btn" id="vbtn-grid" onclick="setView('grid')" title="Grid view">⊞</button>
+    </div>
+  </div>
+
+  <!-- Table view -->
+  <div id="table-view">
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th class="book-id" onclick="setSortCol('id')"># <span>↕</span></th>
+            <th onclick="setSortCol('title')">Title <span>↕</span></th>
+            <th onclick="setSortCol('author')">Author <span>↕</span></th>
+            <th onclick="setSortCol('price')">Price <span>↕</span></th>
+            <th>Category</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="books-tbody"></tbody>
+      </table>
+      <div id="empty-state" class="empty-state" style="display:none">
+        <div class="empty-icon">📗</div>
+        <h3>No Books Found</h3>
+        <p>Try adjusting your search or filters, or add a new book below.</p>
+        <button class="btn btn-gold" onclick="openAddModal()">Add First Book</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card / Grid view -->
+  <div id="grid-view" style="display:none">
+    <div class="card-grid" id="books-grid"></div>
+    <div id="empty-state-grid" class="empty-state" style="display:none">
+      <div class="empty-icon">📗</div>
+      <h3>No Books Found</h3>
+      <p>Try adjusting your search or filters.</p>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination" id="pagination-bar">
+    <span class="page-info" id="page-info">—</span>
+    <div class="page-btns" id="page-btns"></div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <strong>Sindh Book Store</strong> · سنڌ ڪتاب گهر · Preserving &amp; Promoting Sindhi Knowledge &amp; Culture
+</footer>
+
+<!-- ══ ADD/EDIT MODAL ══ -->
+<div class="modal-overlay" id="form-modal" onclick="handleOverlayClick(event,'form-modal')">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="form-title">Add New Book</span>
+      <button class="modal-close" onclick="closeModal('form-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Book Title</label>
+          <input type="text" id="f-title" placeholder="e.g. Shah Jo Risalo" oninput="clearErr('f-title')">
+          <span class="field-error" id="err-title">Please enter a title.</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Author</label>
+          <input type="text" id="f-author" placeholder="e.g. Shah Abdul Latif" oninput="clearErr('f-author')">
+          <span class="field-error" id="err-author">Please enter an author.</span>
+        </div>
+        <div class="form-group">
+          <label>Price (Rs.)</label>
+          <input type="text" id="f-price" placeholder="e.g. Rs. 450" oninput="clearErr('f-price')">
+          <span class="field-error" id="err-price">Please enter a price.</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category</label>
+          <select id="f-category">
+            <option value="Poetry">Poetry · شاعري</option>
+            <option value="Fiction">Fiction · افسانو</option>
+            <option value="History">History · تاريخ</option>
+            <option value="Religion">Religion · مذهب</option>
+            <option value="Science">Science · سائنس</option>
+            <option value="Children">Children · ٻارن</option>
+            <option value="Language">Language · ٻولي</option>
+            <option value="Other">Other · ٻيو</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Stock Status</label>
+          <select id="f-stock">
+            <option value="in">In Stock</option>
+            <option value="low">Low Stock</option>
+            <option value="out">Out of Stock</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description (optional)</label>
+        <textarea id="f-desc" placeholder="Brief description of the book…"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-ghost" onclick="closeModal('form-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitForm()">💾 Save Book</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONFIRM DELETE ══ -->
+<div class="modal-overlay" id="confirm-modal" onclick="handleOverlayClick(event,'confirm-modal')">
+  <div class="modal" style="width:380px">
+    <div class="modal-header">
+      <span class="modal-title">Delete Book</span>
+      <button class="modal-close" onclick="closeModal('confirm-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="confirm-body">
+        <div class="danger-icon">🗑️</div>
+        <p>Are you sure you want to remove<br><strong id="confirm-book-title">—</strong><br>from the catalogue?</p>
+        <p style="margin-top:10px;font-size:12px">This action cannot be undone.</p>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-ghost" onclick="closeModal('confirm-modal')">Cancel</button>
+        <button class="btn btn-primary btn-confirm-delete" onclick="confirmDelete()">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VIEW DETAIL MODAL ══ -->
+<div class="modal-overlay" id="view-modal" onclick="handleOverlayClick(event,'view-modal')">
+  <div class="modal" style="width:440px">
+    <div class="modal-header">
+      <span class="modal-title">Book Details</span>
+      <button class="modal-close" onclick="closeModal('view-modal')">✕</button>
+    </div>
+    <div class="modal-body" id="view-modal-body"></div>
+  </div>
+</div>
+
+<!-- ══ TOASTS ══ -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ══ DATA ══════════════════════════════════════════════════════════════════
+const STORAGE_KEY = 'sindh_books_v2';
+let books = [];
+let nextId = 1;
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      books = p.books || [];
+      nextId = p.nextId || (books.length ? Math.max(...books.map(b=>b.id))+1 : 1);
+    }
+  } catch(e) { books = []; nextId = 1; }
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ books, nextId }));
+}
+
+// ══ VIEW STATE ════════════════════════════════════════════════════════════
+let filteredBooks = [];
+let currentPage  = 1;
+const PAGE_SIZE  = 8;
+let editingId    = null;
+let deletingId   = null;
+let currentCat   = 'all';
+let currentView  = 'table';
+
+// ══ SEED DATA ═════════════════════════════════════════════════════════════
+function maybeSeed() {
+  if (books.length > 0) return;
+  const seeds = [
+    { title:'Shah Jo Risalo',           author:'Shah Abdul Latif Bhittai',  price:'Rs. 350', category:'Poetry',   stock:'in',  desc:'The masterpiece of Sindhi poetry, a collection of mystic verses.' },
+    { title:'Sindhi Adab ji Tarikh',    author:'Dr. Nabi Bux Baloch',       price:'Rs. 600', category:'History',  stock:'in',  desc:'A comprehensive history of Sindhi literature through the ages.' },
+    { title:'Sassi Punhoon',            author:'Hashim Shah',               price:'Rs. 280', category:'Poetry',   stock:'low', desc:'The legendary love story of Sassi and Punhoon in verse form.' },
+    { title:'Mohenjo Daro',             author:'Prof. Ghulam Ali Allana',   price:'Rs. 750', category:'History',  stock:'in',  desc:'Detailed study of the ancient Indus Valley Civilization site.' },
+    { title:'Sohni Mahiwal',            author:'Fazal Shah Sarwari',        price:'Rs. 320', category:'Fiction',  stock:'in',  desc:'The timeless Sindhi folk tale of love and sacrifice.' },
+    { title:'Quran Majeed (Sindhi)',     author:'Various Translators',       price:'Rs. 900', category:'Religion', stock:'in',  desc:'Holy Quran with Sindhi translation and tafseer.' },
+    { title:'Sindh ji Geology',         author:'Dr. Aijaz Ali Kalhoro',     price:'Rs. 480', category:'Science',  stock:'low', desc:'Geological formations and natural history of Sindh.' },
+    { title:'Bhagat Kanwar Ram',        author:'Sobho Gianchandani',        price:'Rs. 260', category:'History',  stock:'in',  desc:'Biography of the beloved Sindhi saint and martyr.' },
+    { title:'Asha ja Phool',            author:'Amar Jaleel',               price:'Rs. 400', category:'Fiction',  stock:'in',  desc:'Award-winning collection of Sindhi short stories.' },
+    { title:'Bachpan Joon Kahanioon',   author:'Noor-ul-Huda Shah',         price:'Rs. 220', category:'Children', stock:'in',  desc:'Delightful stories for Sindhi children, beautifully illustrated.' },
+    { title:'Sindhi Zaban seekho',      author:'Dr. Fahmida Hussain',       price:'Rs. 340', category:'Language', stock:'out', desc:'A complete guide to learning the Sindhi language from scratch.' },
+    { title:'Moomal Rano',              author:'Qadir Bux Bedil',           price:'Rs. 295', category:'Poetry',   stock:'in',  desc:'The romantic folk tale of Moomal and Rano in Sindhi verse.' },
+  ];
+  seeds.forEach(s => books.push({ id: nextId++, ...s }));
+  saveData();
+}
+
+// ══ CATEGORIES ════════════════════════════════════════════════════════════
+function getCategoryCounts() {
+  const counts = { all: books.length };
+  books.forEach(b => { counts[b.category] = (counts[b.category]||0)+1; });
+  return counts;
+}
+
+function renderCatPills() {
+  const counts = getCategoryCounts();
+  const cats   = [...new Set(books.map(b => b.category))].sort();
+  const bar    = document.getElementById('cat-bar');
+
+  bar.innerHTML = `<button class="cat-pill ${currentCat==='all'?'active':''}" data-cat="all" onclick="setCat('all',this)">All <span class="count">${counts.all}</span></button>`;
+  cats.forEach(c => {
+    bar.innerHTML += `<button class="cat-pill ${currentCat===c?'active':''}" data-cat="${c}" onclick="setCat('${c}',this)">${c} <span class="count">${counts[c]||0}</span></button>`;
+  });
+}
+
+function setCat(cat, el) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  currentPage = 1;
+  applyFilters();
+}
+
+// ══ FILTERS & RENDER ══════════════════════════════════════════════════════
+function applyFilters() {
+  const q     = document.getElementById('search-input').value.toLowerCase();
+  const [col,dir] = document.getElementById('sort-select').value.split('-');
+  const stock = document.getElementById('stock-filter').value;
+
+  filteredBooks = books.filter(b => {
+    const matchQ     = b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || (b.category||'').toLowerCase().includes(q);
+    const matchCat   = currentCat === 'all' || b.category === currentCat;
+    const matchStock = stock === 'all' || b.stock === stock;
+    return matchQ && matchCat && matchStock;
+  }).sort((a,b) => {
+    let va = a[col], vb = b[col];
+    if (col==='price') { va=parseFloat(String(va).replace(/[^0-9.]/g,''))||0; vb=parseFloat(String(vb).replace(/[^0-9.]/g,''))||0; }
+    else if (col==='id') { va=Number(va); vb=Number(vb); }
+    else { va=String(va).toLowerCase(); vb=String(vb).toLowerCase(); }
+    return dir==='asc' ? (va>vb?1:va<vb?-1:0) : (va<vb?1:va>vb?-1:0);
+  });
+
+  renderCatPills();
+  updateStats();
+  if (currentView==='table') renderTable(); else renderGrid();
+  renderPagination();
+}
+
+function renderTable() {
+  const tbody = document.getElementById('books-tbody');
+  const empty = document.getElementById('empty-state');
+  const start = (currentPage-1)*PAGE_SIZE;
+  const page  = filteredBooks.slice(start, start+PAGE_SIZE);
+
+  if (!filteredBooks.length) { tbody.innerHTML=''; empty.style.display=''; return; }
+  empty.style.display='none';
+
+  tbody.innerHTML = page.map((b,i) => `
+    <tr style="animation-delay:${i*.04}s">
+      <td class="book-id">${String(b.id).padStart(3,'0')}</td>
+      <td>
+        <div class="book-title-cell">
+          <div class="book-title" style="cursor:pointer" onclick="openViewModal(${b.id})">${escHtml(b.title)}</div>
+          ${b.desc ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${escHtml(b.desc.substring(0,50))}…</div>` : ''}
+        </div>
+      </td>
+      <td><span class="book-author">${escHtml(b.author)}</span></td>
+      <td><span class="price-badge">${escHtml(b.price)}</span></td>
+      <td><span class="book-category-tag">${escHtml(b.category||'—')}</span></td>
+      <td><span class="stock-badge stock-${b.stock||'in'}">${stockLabel(b.stock)}</span></td>
+      <td>
+        <div class="actions-cell">
+          <button class="btn-edit-sm" onclick="openEditModal(${b.id})" title="Edit">✏️</button>
+          <button class="btn-danger-sm" onclick="openDeleteConfirm(${b.id})" title="Delete">🗑</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderGrid() {
+  const grid  = document.getElementById('books-grid');
+  const empty = document.getElementById('empty-state-grid');
+  const start = (currentPage-1)*PAGE_SIZE;
+  const page  = filteredBooks.slice(start, start+PAGE_SIZE);
+
+  if (!filteredBooks.length) { grid.innerHTML=''; empty.style.display=''; return; }
+  empty.style.display='none';
+
+  grid.innerHTML = page.map((b,i) => `
+    <div class="book-card" style="animation-delay:${i*.05}s">
+      <div class="book-card-spine"></div>
+      <div class="book-card-body">
+        <div class="book-card-cat">${escHtml(b.category||'—')}</div>
+        <div class="book-card-title" onclick="openViewModal(${b.id})" style="cursor:pointer">${escHtml(b.title)}</div>
+        <div class="book-card-author">${escHtml(b.author)}</div>
+        <div class="book-card-footer">
+          <span class="price-badge" style="font-size:12px">${escHtml(b.price)}</span>
+          <div class="book-card-actions">
+            <button class="btn-edit-sm" onclick="openEditModal(${b.id})" title="Edit">✏️</button>
+            <button class="btn-danger-sm" onclick="openDeleteConfirm(${b.id})" title="Delete">🗑</button>
+          </div>
+        </div>
+        <div style="margin-top:10px"><span class="stock-badge stock-${b.stock||'in'}">${stockLabel(b.stock)}</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function stockLabel(s) {
+  if (s==='low') return '⚠ Low Stock';
+  if (s==='out') return '✗ Out of Stock';
+  return '✓ In Stock';
+}
+
+function renderPagination() {
+  const total = filteredBooks.length;
+  const pages = Math.ceil(total/PAGE_SIZE);
+  const start = Math.min((currentPage-1)*PAGE_SIZE+1, total);
+  const end   = Math.min(currentPage*PAGE_SIZE, total);
+
+  document.getElementById('page-info').textContent =
+    total===0 ? 'No results' : `Showing ${start}–${end} of ${total} book${total!==1?'s':''}`;
+
+  const container = document.getElementById('page-btns');
+  if (pages<=1) { container.innerHTML=''; return; }
+
+  let html = `<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+  for (let p=1; p<=pages; p++) {
+    html += `<button class="page-btn ${p===currentPage?'active':''}" onclick="goPage(${p})">${p}</button>`;
+  }
+  html += `<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage===pages?'disabled':''}>›</button>`;
+  container.innerHTML = html;
+}
+
+function goPage(p) {
+  const pages = Math.ceil(filteredBooks.length/PAGE_SIZE);
+  if (p<1||p>pages) return;
+  currentPage = p;
+  if (currentView==='table') renderTable(); else renderGrid();
+  renderPagination();
+}
+
+function updateStats() {
+  const total  = books.length;
+  const cats   = new Set(books.map(b=>b.category)).size;
+  const inStock= books.filter(b=>b.stock==='in').length;
+  const prices = books.map(b=>parseFloat(String(b.price).replace(/[^0-9.]/g,''))).filter(n=>!isNaN(n));
+  const avg    = prices.length ? 'Rs. '+(prices.reduce((a,b)=>a+b,0)/prices.length).toFixed(0) : '—';
+
+  document.getElementById('sc-total').textContent  = total;
+  document.getElementById('sc-avg').textContent    = avg;
+  document.getElementById('sc-cats').textContent   = cats;
+  document.getElementById('sc-instock').textContent= inStock;
+  document.getElementById('hd-total').textContent  = total;
+  document.getElementById('hd-cats').textContent   = cats;
+  document.getElementById('hd-avg').textContent    = avg;
+}
+
+// ══ VIEW TOGGLE ═══════════════════════════════════════════════════════════
+function setView(v) {
+  currentView = v;
+  document.getElementById('table-view').style.display = v==='table' ? '' : 'none';
+  document.getElementById('grid-view').style.display  = v==='grid'  ? '' : 'none';
+  document.getElementById('vbtn-table').classList.toggle('active', v==='table');
+  document.getElementById('vbtn-grid').classList.toggle('active',  v==='grid');
+  if (v==='table') renderTable(); else renderGrid();
+}
+
+// ══ SORT COLUMNS ══════════════════════════════════════════════════════════
+function setSortCol(col) {
+  const sel = document.getElementById('sort-select');
+  const [c,d] = sel.value.split('-');
+  sel.value = col + '-' + (c===col && d==='asc' ? 'desc' : 'asc');
+  applyFilters();
+}
+
+// ══ ADD / EDIT ════════════════════════════════════════════════════════════
+function openAddModal() {
+  editingId = null;
+  document.getElementById('form-title').textContent = '➕ Add New Book';
+  ['f-title','f-author','f-price','f-desc'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('f-category').value = 'Poetry';
+  document.getElementById('f-stock').value    = 'in';
+  clearAllErrors();
+  openModal('form-modal');
+  setTimeout(()=>document.getElementById('f-title').focus(), 220);
+}
+
+function openEditModal(id) {
+  const b = books.find(b=>b.id===id);
+  if (!b) return;
+  editingId = id;
+  document.getElementById('form-title').textContent  = '✏️ Edit Book';
+  document.getElementById('f-title').value    = b.title;
+  document.getElementById('f-author').value   = b.author;
+  document.getElementById('f-price').value    = b.price;
+  document.getElementById('f-category').value = b.category||'Other';
+  document.getElementById('f-stock').value    = b.stock||'in';
+  document.getElementById('f-desc').value     = b.desc||'';
+  clearAllErrors();
+  openModal('form-modal');
+  setTimeout(()=>document.getElementById('f-title').focus(), 220);
+}
+
+function submitForm() {
+  const title    = document.getElementById('f-title').value.trim();
+  const author   = document.getElementById('f-author').value.trim();
+  const price    = document.getElementById('f-price').value.trim();
+  const category = document.getElementById('f-category').value;
+  const stock    = document.getElementById('f-stock').value;
+  const desc     = document.getElementById('f-desc').value.trim();
+
+  let valid = true;
+  if (!title)  { showErr('f-title','err-title');   valid=false; }
+  if (!author) { showErr('f-author','err-author');  valid=false; }
+  if (!price)  { showErr('f-price','err-price');    valid=false; }
+  if (!valid) return;
+
+  if (editingId!==null) {
+    const idx = books.findIndex(b=>b.id===editingId);
+    if (idx!==-1) books[idx] = { ...books[idx], title, author, price, category, stock, desc };
+    toast('Book updated successfully ✓', 'success');
+  } else {
+    books.push({ id:nextId++, title, author, price, category, stock, desc });
+    toast('Book added to catalogue ✓', 'success');
+  }
+
+  saveData();
+  closeModal('form-modal');
+  currentPage = 1;
+  applyFilters();
+}
+
+// ══ DELETE ════════════════════════════════════════════════════════════════
+function openDeleteConfirm(id) {
+  const b = books.find(b=>b.id===id);
+  if (!b) return;
+  deletingId = id;
+  document.getElementById('confirm-book-title').textContent = b.title;
+  openModal('confirm-modal');
+}
+
+function confirmDelete() {
+  if (deletingId===null) return;
+  const b = books.find(b=>b.id===deletingId);
+  books = books.filter(b=>b.id!==deletingId);
+  saveData();
+  closeModal('confirm-modal');
+  applyFilters();
+  toast(`"${b?.title}" removed`, 'success');
+  deletingId = null;
+}
+
+// ══ VIEW DETAIL ═══════════════════════════════════════════════════════════
+function openViewModal(id) {
+  const b = books.find(b=>b.id===id);
+  if (!b) return;
+  document.getElementById('view-modal-body').innerHTML = `
+    <div style="margin-bottom:18px">
+      <div style="font-size:11px;font-family:'DM Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Book Title</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;line-height:1.2">${escHtml(b.title)}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+      <div>
+        <div style="font-size:10px;font-family:'DM Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Author</div>
+        <div style="font-size:14px">${escHtml(b.author)}</div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-family:'DM Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Price</div>
+        <div class="price-badge" style="display:inline-block">${escHtml(b.price)}</div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-family:'DM Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Category</div>
+        <span class="book-category-tag">${escHtml(b.category||'—')}</span>
+      </div>
+      <div>
+        <div style="font-size:10px;font-family:'DM Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Stock</div>
+        <span class="stock-badge stock-${b.stock||'in'}">${stockLabel(b.stock)}</span>
+      </div>
+    </div>
+    ${b.desc ? `
+    <div>
+      <div style="font-size:10px;font-family:'DM Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Description</div>
+      <p style="font-size:14px;line-height:1.6;color:var(--muted)">${escHtml(b.desc)}</p>
+    </div>` : ''}
+    <div class="form-actions" style="margin-top:20px">
+      <button class="btn btn-ghost" onclick="closeModal('view-modal')">Close</button>
+      <button class="btn btn-primary" onclick="closeModal('view-modal');openEditModal(${b.id})">✏️ Edit Book</button>
+    </div>
+  `;
+  openModal('view-modal');
+}
+
+// ══ EXPORT ════════════════════════════════════════════════════════════════
+function exportCSV() {
+  if (!books.length) { toast('Nothing to export', 'error'); return; }
+  const rows = [
+    ['ID','Title','Author','Price','Category','Stock','Description'],
+    ...books.map(b=>[b.id,`"${b.title}"`,`"${b.author}"`,b.price,b.category,b.stock,`"${(b.desc||'').replace(/"/g,"'")}"`])
+  ];
+  const csv  = rows.map(r=>r.join(',')).join('\n');
+  const blob = new Blob([csv],{type:'text/csv'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href=url; a.download='sindh_bookstore.csv'; a.click();
+  URL.revokeObjectURL(url);
+  toast('CSV exported successfully', 'info');
+}
+
+// ══ MODAL HELPERS ═════════════════════════════════════════════════════════
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function handleOverlayClick(e,id) { if (e.target===e.currentTarget) closeModal(id); }
+
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') { closeModal('form-modal'); closeModal('confirm-modal'); closeModal('view-modal'); }
+  if (e.key==='Enter' && document.getElementById('form-modal').classList.contains('open')) submitForm();
+});
+
+// ══ VALIDATION ════════════════════════════════════════════════════════════
+function showErr(inputId,errId) {
+  document.getElementById(inputId).classList.add('error');
+  document.getElementById(errId).classList.add('show');
+}
+function clearErr(inputId) {
+  document.getElementById(inputId).classList.remove('error');
+  const errId='err-'+inputId.replace('f-','');
+  const el=document.getElementById(errId);
+  if (el) el.classList.remove('show');
+}
+function clearAllErrors() { ['f-title','f-author','f-price'].forEach(clearErr); }
+
+// ══ TOAST ═════════════════════════════════════════════════════════════════
+function toast(msg, type='success') {
+  const icon = type==='success'?'✓':type==='error'?'⚠':'ℹ';
+  const el   = document.createElement('div');
+  el.className=`toast ${type}`;
+  el.innerHTML=`<span>${icon}</span> ${msg}`;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(()=>{ el.style.animation='toastOut 0.3s ease forwards'; setTimeout(()=>el.remove(),300); }, 3000);
+}
+
+// ══ UTILITY ═══════════════════════════════════════════════════════════════
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ══ BOOT ══════════════════════════════════════════════════════════════════
+loadData();
+maybeSeed();
+applyFilters();
+</script>
+</body>
+</html>
